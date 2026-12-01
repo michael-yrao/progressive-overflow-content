@@ -18,6 +18,50 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-11-30 ──────────────
+    def maxDistance_20261130(self, position: List[int], m: int) -> int:
+        # number of balls are always 2 or more
+        # so in example 1, we note that position is sorted
+        # what that means is in a sorted position array and m = 2
+        # we always place them at position 0 and position len - 1
+        # we are trying to maximize an answer, this is max boundary binary search on the answer
+
+        # sort to ensure we can always use position 0 and len - 1
+        position.sort()
+
+        n = len(position)
+        
+        l, r = 1, position[-1] - position[0] 
+
+        def can_place(d):
+            # we always place a ball at the start
+            latest_position = position[0]
+            num_balls = 1
+
+            # go through the array and if current location - latest >= d, we place a ball
+            for i in range(1,n):
+                current_position = position[i]
+                if current_position - latest_position >= d:
+                    latest_position = current_position
+                    num_balls+=1
+                if num_balls >= m:
+                    return True
+            
+            return False
+        
+        while l < r:
+            # plus 1 to bias the upper bound
+            mid = (l + r + 1) // 2
+
+            # if we are able to place m balls with min force of mid
+            # we keep it as an answer
+            if can_place(mid):
+                l = mid
+            else:
+                r = mid - 1
+
+        return l
+
     # ── Attempt · 2026-11-01 ──────────────
     def maxDistance_20261101(self, position: List[int], m: int) -> int:
         # we leverage the min as a way for us to do binary search

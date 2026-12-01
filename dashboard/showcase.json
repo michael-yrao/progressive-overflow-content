@@ -9161,8 +9161,8 @@
         {
           "kind": "attempt",
           "symbol": "maxDistance_20260922",
-          "startLine": 93,
-          "endLine": 133,
+          "startLine": 137,
+          "endLine": 177,
           "lines": [
             "    # ── Attempt · 2026-09-22 ──────────────",
             "    def maxDistance_20260922(self, position: List[int], m: int) -> int:",
