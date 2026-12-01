@@ -7857,8 +7857,8 @@
         {
           "kind": "attempt",
           "symbol": "largestRectangleArea",
-          "startLine": 108,
-          "endLine": 141,
+          "startLine": 141,
+          "endLine": 174,
           "lines": [
             "    # ── Attempt 1 · 2026-09-04 ────────────────────────────────────────────",
             "    def largestRectangleArea(self, heights: List[int]) -> int:",

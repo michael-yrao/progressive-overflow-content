@@ -17,6 +17,39 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-11-30 ──────────────
+    def largestRectangleArea_20261130(self, heights: List[int]) -> int:
+        # we know that the area is width * height
+        # we will use a monotonically increasing stack
+        # we need to keep track of width
+        # if we are decreasing, it means current node is max boundary of the current rectangle to calculate
+        # in example 1, that means -1 is our min boundary
+        # so to get 1, we need to do 1 - (-1) - 1 so max - min - 1
+        # but how do we know that min? it is the index just before our pop, so it is the peek
+        # if we are perpetually increasing, we need something at the end to help us, so we insert a negative value at the end to ensure we are always calculating
+
+        largest_rectangle = 0
+        
+        heights.append(-1)
+
+        increasing_stack = []
+
+        for i in range(len(heights)):
+            current_height = heights[i]
+            while increasing_stack and current_height <= heights[increasing_stack[-1]]:
+                rectangle_height_index = increasing_stack.pop()
+                height = heights[rectangle_height_index]
+                # this doesn't seem right, revisit in a bit
+                width = i
+                if increasing_stack:
+                    width = i - increasing_stack[-1] - 1
+
+                largest_rectangle = max(largest_rectangle, width * height)
+            # now that we are no longer decreasing, add in i to stack
+            increasing_stack.append(i)
+
+        return largest_rectangle
+
     # ── Attempt · 2026-09-30 ──────────────
     def largestRectangleArea_20260930(self, heights: List[int]) -> int:
         # this is a stack problem where when we see a lower boundary, we calc the area of what the boundaries contain. so this means this is an non-decreasing or increasing stack
