@@ -22,6 +22,38 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-01 ──────────────
+    def findItinerary_20261201(self, tickets: List[List[str]]) -> List[str]:
+        # visiting each edge once is eulerian path
+        # we are not guaranteed that starting node is the ending node so this is not an eulerian circuit
+        # to find path for eulerian path, we use hierholzer algorithm
+        # today, we will use min heap
+        # this is akin to a DFS but with a min heap
+        # we go as deep as we can and backtrack when the current node has no more children to traverse
+        # so we need an adjacency map of heap, this is how we do the lexicographical order here as well
+        # we don't need visited since we pop out visited from adj list
+
+        result = []
+        
+        adj_map = collections.defaultdict(list)
+        
+        for src, dst in tickets:
+            heapq.heappush(adj_map[src],dst)
+
+        def dfs(node):
+            # while there are nodes to traverse to from this node, keep going
+            while adj_map[node]:
+                dfs(heapq.heappop(adj_map[node]))
+            # now that we are here, it means this node does not have a child
+            # so we add it to the result
+            result.append(node)
+
+        dfs("JFK")
+
+        result.reverse()
+
+        return result
+
     # ── Attempt · 2026-11-09 ──────────────
     def findItinerary_20261109(self, tickets: List[List[str]]) -> List[str]:
         # we are doing non-minheap variant of hierholzer today
