@@ -22,6 +22,48 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-02 ──────────────
+    def findItinerary_20261202(self, tickets: List[List[str]]) -> List[str]:
+        # just did this problem yesterday with min heap method
+        # today we will do it with a different method
+        # standard hierholzer is just iterative DFS
+        # we need to do lexicographical order, so since we no longer have the advantage of having min heap automatically ordering for us, we need to sort first before we even start anything
+        # step by step
+        # 1. sort tickets by destination
+        # 2. create adjacency map
+        # 3. go through adjacency map, I think we always push items into the stack
+        # but we only pop if peek has no other outbound edges
+
+        result = []
+        
+        # sort by destination, we need to sort by descending
+        # the reason we need to do that is because we are popping out of the list so we are going backwards
+        tickets.sort(key=lambda ticket:ticket[1], reverse=True)
+
+        # adjacency map
+        adj_map = collections.defaultdict(list)
+        for src, dst in tickets:
+            adj_map[src].append(dst)
+
+        # iterative DFS
+        stack = []
+
+        # add in the first node which is given as JFK
+        stack.append("JFK")
+
+        while stack:
+            current_node = stack[-1]
+            # if there are elements left for this node, we add the smallest lexicographical destination
+            if adj_map[current_node]:
+                stack.append(adj_map[current_node].pop())
+            # otherwise, pop from stack and we add it to result
+            else:
+                stack.pop()
+                result.append(current_node)
+
+        result.reverse()
+        return result
+
     # ── Attempt · 2026-12-01 ──────────────
     def findItinerary_20261201(self, tickets: List[List[str]]) -> List[str]:
         # visiting each edge once is eulerian path
