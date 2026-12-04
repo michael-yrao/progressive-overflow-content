@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-03",
   "pool": [
     "O(1)",
     "O(log n)",
@@ -151,8 +151,8 @@
         {
           "kind": "attempt",
           "symbol": "climbStairs",
-          "startLine": 34,
-          "endLine": 57,
+          "startLine": 53,
+          "endLine": 76,
           "lines": [
             "    # ── Attempt 1 · 2026-10-14 ────────────────────────────────────────────",
             "    def climbStairs(self, n: int) -> int:",

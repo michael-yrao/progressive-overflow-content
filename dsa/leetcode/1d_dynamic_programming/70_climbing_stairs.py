@@ -31,6 +31,25 @@ from typing import List, Optional
 
 
 class Solution:
+
+    # ── Attempt · 2026-12-03 ──────────────
+    def climbStairs_20261203(self, n: int) -> int:
+        # number of distinct ways to get to the top, this is backtracking instantly but hold on, if we are saying we are doing number of ways, we don't care about the how. So this is more like a 1DP
+        # n = 1 is 1
+        # n = 2 is 2
+        # n = 3 is 3
+        # n = 4 is 5
+
+        memo = [0] * (n + 1)
+        memo[1] = 1
+        if n >= 2:
+            memo[2] = 2
+
+        for i in range(3,n+1):
+            memo[i] = memo[i-2] + memo[i-1]
+
+        return memo[n]
+
     # ── Attempt 1 · 2026-10-14 ────────────────────────────────────────────
     def climbStairs(self, n: int) -> int:
         # we will try memo
