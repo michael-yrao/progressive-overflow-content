@@ -65,6 +65,7 @@
     "O(n³ + q)",
     "O(n³·k)",
     "O(n·L²)",
+    "O(n·L³)",
     "O(2^(n/2))",
     "O(n·2^(n/2))",
     "O(n·2^k)",
@@ -112,7 +113,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -124,7 +125,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "timeOptions": [
         "O(1)",
@@ -212,8 +213,8 @@
         "O(n³·k)",
         "O(2^(n/2))",
         "O(n·2^(n/2))",
-        "O(2ⁿ)",
-        "O(n·2ⁿ)"
+        "O(n·2^k)",
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(n·α(n))",
@@ -224,14 +225,14 @@
         "O(k³)",
         "O(n³/k)",
         "O(n³)",
-        "O(2^(n/2))",
+        "O(n·2^(n/2))",
         "O(n·2^k)"
       ],
       "timeOptions": [
         "O(n²·k)",
         "O(n³)",
         "O(n³·k)",
-        "O(n·2^(n/2))"
+        "O(2^(n/2))"
       ],
       "spaceOptions": [
         "O(n·α(n))",
@@ -325,7 +326,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -402,7 +403,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -777,7 +778,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -871,7 +872,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -883,7 +884,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -1064,7 +1065,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -1076,7 +1077,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(log n)",
@@ -1165,7 +1166,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -1356,7 +1357,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -1368,7 +1369,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -1435,7 +1436,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -1447,7 +1448,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(2^(n/2))"
       ],
       "timeOptions": [
         "O(log n)",
@@ -1537,7 +1538,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -2032,7 +2033,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(n)",
@@ -2106,6 +2107,65 @@
       ]
     },
     {
+      "key": "974",
+      "lcNumber": 974,
+      "variant": null,
+      "title": "Subarray Sums Divisible by K",
+      "url": "https://leetcode.com/problems/subarray-sums-divisible-by-k/",
+      "file": null,
+      "symbol": null,
+      "attemptDate": null,
+      "difficulty": "Medium",
+      "category": "reference",
+      "isMiss": false,
+      "note": null,
+      "time": "O(n)",
+      "space": "O(min(n, k))",
+      "whyTime": "The loop reads each of the n numbers once. Each step adds to the running sum, takes its remainder by k and looks up and updates one counter at O(1): O(n). Time is O(n).",
+      "whySpace": "The counter map holds one item per distinct remainder of a running sum. There are at most k remainders and at most n + 1 running sums, counting the empty one, so it holds up to the smaller of the two: O(min(n, k)). Space is O(min(n, k)).",
+      "variables": {
+        "n": "length of nums",
+        "k": "the divisor"
+      },
+      "timeChoices": [
+        "O(1)",
+        "O(log n)",
+        "O(log k)",
+        "O(k)",
+        "O(n)",
+        "O(min(n, k))",
+        "O(n log log n)",
+        "O(n log k)",
+        "O(n log n)",
+        "O(n²)"
+      ],
+      "spaceChoices": [
+        "O(1)",
+        "O(log n)",
+        "O(log k)",
+        "O(k)",
+        "O(n)",
+        "O(min(n, k))",
+        "O(n log log n)",
+        "O(n log k)",
+        "O(n log n)",
+        "O(n·k)"
+      ],
+      "timeOptions": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "spaceOptions": [
+        "O(m)",
+        "O(L)",
+        "O(min(n, k))",
+        "O(n + q)"
+      ],
+      "segments": []
+    },
+    {
       "key": "1929",
       "lcNumber": 1929,
       "variant": null,
@@ -2135,7 +2195,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -2205,7 +2265,7 @@
         "n": "number of digits"
       },
       "timeChoices": [
-        "O(n² log n)",
+        "O(n³)",
         "O(2^(n/2))",
         "O(n·2^(n/2))",
         "O(2ⁿ)",
@@ -2651,7 +2711,7 @@
         "n": "length of nums"
       },
       "timeChoices": [
-        "O(n³)",
+        "O(n² log n)",
         "O(2^(n/2))",
         "O(n·2^(n/2))",
         "O(2ⁿ)",
@@ -2672,7 +2732,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(m·n·3^k)",
@@ -2775,7 +2835,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "timeOptions": [
         "O(2^(n/2))",
@@ -3173,6 +3233,104 @@
       ]
     },
     {
+      "key": "1216:backtracking",
+      "lcNumber": 1216,
+      "variant": "backtracking",
+      "title": "Valid Palindrome III",
+      "url": "https://leetcode.com/problems/valid-palindrome-iii/",
+      "file": "dsa/leetcode/backtracking/1216_valid_palindrome_iii.py",
+      "symbol": "kPalindrome",
+      "attemptDate": null,
+      "difficulty": "Hard",
+      "category": "backtracking",
+      "isMiss": false,
+      "note": null,
+      "time": "O(n·2^k)",
+      "space": "O(min(n, k))",
+      "whyTime": "Each mismatch spends one skip and makes two calls to `backtrack`, and a call with `skipsRemaining` below 0 stops. So the calls form a tree up to k + 1 levels deep that doubles at each level: up to 2^k calls. Each call's `while` loop moves `l` and `r` toward each other for up to n/2 steps: O(n). Across all calls: O(n·2^k). Time is O(n·2^k).",
+      "whySpace": "The `backtrack` recursion goes up to k + 1 calls deep, and no deeper than n, because every call moves a pointer inward: O(min(n, k)). Each call holds only its own `l`, `r` and `skipsRemaining`. Space is O(min(n, k)).",
+      "variables": {
+        "n": "length of s",
+        "k": "deletions allowed"
+      },
+      "timeChoices": [
+        "O(n² log n)",
+        "O(n³)",
+        "O(n³·k)",
+        "O(2^(n/2))",
+        "O(n·2^(n/2))",
+        "O(n·2^k)",
+        "O(2ⁿ)",
+        "O(n·2ⁿ)",
+        "O(n²·2ⁿ)",
+        "O(n!)"
+      ],
+      "spaceChoices": [
+        "O(1)",
+        "O(log n)",
+        "O(log k)",
+        "O(k)",
+        "O(n)",
+        "O(min(n, k))",
+        "O(n log log n)",
+        "O(n log k)",
+        "O(n log n)",
+        "O(n·k)"
+      ],
+      "timeOptions": [
+        "O(n³·k)",
+        "O(n·L²)",
+        "O(n·2^k)",
+        "O(2ⁿ)"
+      ],
+      "spaceOptions": [
+        "O(min(n, k))",
+        "O(h + k)",
+        "O(n + m)",
+        "O(n + d)"
+      ],
+      "segments": [
+        {
+          "kind": "container",
+          "symbol": "Solution",
+          "startLine": 17,
+          "endLine": 17,
+          "lines": [
+            "class Solution:"
+          ]
+        },
+        {
+          "kind": "attempt",
+          "symbol": "kPalindrome",
+          "startLine": 18,
+          "endLine": 38,
+          "lines": [
+            "    def kPalindrome(self, s: str, k: int) -> bool:",
+            "        # we'll leverage the same idea we did for valid palindrome 2",
+            "        # we use left and right pointer like we would for valid palindrome 1",
+            "        # and then we keep a counter every time we skip an element",
+            "        # now issue becomes, what happens if we can skip on both sides",
+            "        # then doesn't this become a backtracking problem where we need to decide which side to skip?",
+            "",
+            "        def backtrack(l,r,skipsRemaining):",
+            "            if skipsRemaining < 0:",
+            "                return False",
+            "",
+            "            while l < r:",
+            "                if s[l] == s[r]:",
+            "                    l+=1",
+            "                    r-=1",
+            "                else:",
+            "                    # choose whether to go left or right",
+            "                    return backtrack(l+1, r, skipsRemaining-1) or backtrack(l,r-1,skipsRemaining-1)",
+            "            return True",
+            "",
+            "        return backtrack(0,len(s)-1,k)"
+          ]
+        }
+      ]
+    },
+    {
       "key": "33",
       "lcNumber": 33,
       "variant": null,
@@ -3202,7 +3360,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(n·2^(n/2))"
+        "O(2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -3328,7 +3486,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -3542,7 +3700,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(n·2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -3554,7 +3712,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(log n)",
@@ -3632,7 +3790,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(n·2ⁿ)"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -3723,7 +3881,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(n·2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -3820,7 +3978,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(n·2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -4257,7 +4415,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "timeOptions": [
         "O(n)",
@@ -4340,39 +4498,39 @@
       },
       "timeChoices": [
         "O(n²)",
-        "O(n² log n)",
         "O(n³)",
         "O(n·L²)",
+        "O(n·L³)",
         "O(2^(n/2))",
         "O(n·2^(n/2))",
         "O(2ⁿ)",
         "O(n·2ⁿ)",
         "O(n²·2ⁿ)",
-        "O(n·4ⁿ)"
+        "O(4ⁿ/√n)"
       ],
       "spaceChoices": [
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
         "O(n·L²)",
+        "O(n·L³)",
         "O(2^(n/2))",
         "O(n·2^(n/2))",
         "O(2ⁿ)",
         "O(n·2ⁿ)",
-        "O(n²·2ⁿ)",
-        "O(n·4ⁿ)"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(n³)",
         "O(n·L²)",
-        "O(n·2^k)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))",
+        "O(n·2^k)"
       ],
       "spaceOptions": [
         "O(n³/k)",
         "O(n·L²)",
-        "O(n·2ⁿ)",
-        "O(n²·2ⁿ)"
+        "O(2ⁿ)",
+        "O(n·2ⁿ)"
       ],
       "segments": [
         {
@@ -4838,7 +4996,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(n·2ⁿ)"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -4850,7 +5008,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -5621,6 +5779,66 @@
       ]
     },
     {
+      "key": "399",
+      "lcNumber": 399,
+      "variant": null,
+      "title": "Evaluate Division",
+      "url": "https://leetcode.com/problems/evaluate-division/",
+      "file": null,
+      "symbol": null,
+      "attemptDate": null,
+      "difficulty": "Medium",
+      "category": "reference",
+      "isMiss": false,
+      "note": null,
+      "time": "O(V·(V+E) + q)",
+      "space": "O(V²)",
+      "whyTime": "Building the graph reads each of the E equations and adds two edges: O(E). A search then runs from each of the V variables. Each search visits up to V variables and 2E edges, so it costs O(V + E), and the V searches cost O(V·(V+E)). Each of the q queries is a lookup in the table of ratios at O(1): O(q). The sum is O(E + V·(V+E) + q), and E drops because V·(V+E) grows at least as fast. Time is O(V·(V+E) + q).",
+      "whySpace": "The graph holds the V variables and one edge per pair of variables, up to V² edges. The table of ratios holds one value for each pair of connected variables, up to V². A search's queue holds up to V variables. The sum is O(V² + V), and V drops because V² grows at least as fast. The answers are the returned output and are not counted. Space is O(V²).",
+      "variables": {
+        "V": "distinct variables",
+        "E": "equations given",
+        "q": "queries"
+      },
+      "timeChoices": [
+        "O(E)",
+        "O(V+E)",
+        "O(E log V)",
+        "O(E log E)",
+        "O(V + E log E)",
+        "O(V·E)",
+        "O(V·(V+E) + q)",
+        "O(E²)",
+        "O(V²)",
+        "O(V³)"
+      ],
+      "spaceChoices": [
+        "O(V)",
+        "O(V+E)",
+        "O(E log V)",
+        "O(E log E)",
+        "O(V + E log E)",
+        "O(V·E)",
+        "O(V·(V+E) + q)",
+        "O(E²)",
+        "O(V²)",
+        "O(V³)"
+      ],
+      "timeOptions": [
+        "O(N·K log(N·K))",
+        "O(V·E)",
+        "O(V·(V+E) + q)",
+        "O(E²)"
+      ],
+      "spaceOptions": [
+        "O(V·E)",
+        "O(V²)",
+        "O(k²)",
+        "O(V³)"
+      ],
+      "segments": []
+    },
+    {
       "key": "417",
       "lcNumber": 417,
       "variant": null,
@@ -6382,8 +6600,8 @@
         "O(n·2^(n/2))",
         "O(2ⁿ)",
         "O(n·2ⁿ)",
-        "O(4ⁿ/√n)",
-        "O(n·4ⁿ)"
+        "O(n²·2ⁿ)",
+        "O(4ⁿ/√n)"
       ],
       "spaceChoices": [
         "O(n log n)",
@@ -6740,7 +6958,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(n·2^k)"
+        "O(n·2^(n/2))"
       ],
       "spaceOptions": [
         "O(n·k)",
@@ -6836,6 +7054,7 @@
         "E": "number of prerequisites"
       },
       "timeChoices": [
+        "O(n·α(n))",
         "O(E²)",
         "O(n²)",
         "O(n² log n)",
@@ -6844,8 +7063,7 @@
         "O(2^(n/2))",
         "O(n·2^(n/2))",
         "O(2ⁿ)",
-        "O(n·2ⁿ)",
-        "O(4ⁿ/√n)"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(n log n)",
@@ -6863,7 +7081,7 @@
         "O(n³ + q)",
         "O(n³·k)",
         "O(n·L²)",
-        "O(n·2^k)"
+        "O(n·2^(n/2))"
       ],
       "spaceOptions": [
         "O(n·k)",
@@ -7119,7 +7337,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(m·n)",
@@ -7483,7 +7701,7 @@
         "O(2ⁿ)",
         "O(n·2ⁿ)",
         "O(n²·2ⁿ)",
-        "O(n·4ⁿ)"
+        "O(4ⁿ/√n)"
       ],
       "spaceChoices": [
         "O(n log n)",
@@ -7918,7 +8136,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "timeOptions": [
         "O(n log n)",
@@ -8136,7 +8354,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -8443,7 +8661,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(n)",
@@ -8531,7 +8749,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -8543,7 +8761,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "timeOptions": [
         "O(h)",
@@ -8646,7 +8864,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -8734,7 +8952,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -8841,7 +9059,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(n log n)",
@@ -9050,7 +9268,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -9062,7 +9280,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(h)",
@@ -9562,7 +9780,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(n)",
@@ -9656,7 +9874,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(n)",
@@ -10072,7 +10290,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -10084,7 +10302,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "timeOptions": [
         "O(log n)",
@@ -10173,7 +10391,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -10185,7 +10403,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -10260,7 +10478,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -10668,6 +10886,65 @@
       ]
     },
     {
+      "key": "76",
+      "lcNumber": 76,
+      "variant": null,
+      "title": "Minimum Window Substring",
+      "url": "https://leetcode.com/problems/minimum-window-substring/",
+      "file": null,
+      "symbol": null,
+      "attemptDate": null,
+      "difficulty": "Hard",
+      "category": "reference",
+      "isMiss": false,
+      "note": null,
+      "time": "O(n + m)",
+      "space": "O(1)",
+      "whyTime": "Counting the characters of `t` reads n characters: O(n). The right pointer moves across `s` once: O(m). Across all passes, the left pointer moves at most m steps, because it never moves back: O(m). Time is O(n + m).",
+      "whySpace": "The two count maps hold one item per distinct letter. Letters are only upper and lower case, so each map holds at most 52 items however long the strings are. The returned substring is output and is not counted. Space is O(1).",
+      "variables": {
+        "m": "length of s",
+        "n": "length of t"
+      },
+      "timeChoices": [
+        "O(log(m·n))",
+        "O(n)",
+        "O(max(m, n))",
+        "O(n + m)",
+        "O(n log log n)",
+        "O(n log m)",
+        "O(n log n)",
+        "O((n + m) log n)",
+        "O(n log n + m·α(n))",
+        "O(m·n)"
+      ],
+      "spaceChoices": [
+        "O(1)",
+        "O(log n)",
+        "O(log(min(m, n)))",
+        "O(log(m·n))",
+        "O(m)",
+        "O(n)",
+        "O(max(m, n))",
+        "O(n + m)",
+        "O(n log log n)",
+        "O(n log m)"
+      ],
+      "timeOptions": [
+        "O(n)",
+        "O(min(n, k))",
+        "O(n + m)",
+        "O(m·n)"
+      ],
+      "spaceOptions": [
+        "O(1)",
+        "O(log n)",
+        "O(k)",
+        "O(n)"
+      ],
+      "segments": []
+    },
+    {
       "key": "219",
       "lcNumber": 219,
       "variant": null,
@@ -10991,7 +11268,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -11003,7 +11280,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(log n)",
@@ -11092,7 +11369,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -11104,7 +11381,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(log n)",
@@ -11200,7 +11477,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -11212,7 +11489,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "timeOptions": [
         "O(1)",
@@ -11621,7 +11898,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(h)",
@@ -11707,7 +11984,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -11719,7 +11996,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "timeOptions": [
         "O(1)",
@@ -11820,7 +12097,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(n)",
@@ -12094,7 +12371,7 @@
         "O(n·α(n))",
         "O(n²)",
         "O(n² log n)",
-        "O(2^(n/2))"
+        "O(n³)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -12290,7 +12567,7 @@
         "O(n·α(n))",
         "O(n²)",
         "O(n² log n)",
-        "O(2^(n/2))"
+        "O(n³)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -12763,7 +13040,7 @@
         "O(n·α(n))",
         "O(n²)",
         "O(n² log n)",
-        "O(2^(n/2))"
+        "O(n³)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -13542,6 +13819,132 @@
       ]
     },
     {
+      "key": "472",
+      "lcNumber": 472,
+      "variant": null,
+      "title": "Concatenated Words",
+      "url": "https://leetcode.com/problems/concatenated-words/",
+      "file": "dsa/leetcode/tries/472_concatenated_words.py",
+      "symbol": "concatenatedWords",
+      "attemptDate": "2026-09-09",
+      "difficulty": "Hard",
+      "category": "tries",
+      "isMiss": true,
+      "note": null,
+      "time": "O(n·L³)",
+      "space": "O(n·L²)",
+      "whyTime": "Building the trie adds each of the n words one character at a time: O(n·L). Then `dfs` runs on each word. It is cached on `(word, index, count)`: up to L values of `index` and L of `count`, so up to L² distinct calls per word. Each distinct call runs its `for` loop over up to L characters: O(L). That is O(L³) per word and O(n·L³) over n words; repeat calls are answered from the cache at O(1). The sum is O(n·L + n·L³), and n·L drops because n·L³ grows at least as fast. Time is O(n·L³).",
+      "whySpace": "The trie holds up to n·L nodes. The cache holds up to L² entries per word, and it is not cleared between words, so it holds up to n·L² entries. The `dfs` recursion goes up to L calls deep. The sum is O(n·L + n·L² + L), and the other terms drop because n·L² grows at least as fast. `result` is the returned output and is not counted. Space is O(n·L²).",
+      "variables": {
+        "n": "number of words",
+        "L": "length of the longest word"
+      },
+      "timeChoices": [
+        "O(n²)",
+        "O(n³)",
+        "O(n·L²)",
+        "O(n·L³)",
+        "O(2^(n/2))",
+        "O(n·2^(n/2))",
+        "O(2ⁿ)",
+        "O(n·2ⁿ)",
+        "O(n²·2ⁿ)",
+        "O(4ⁿ/√n)"
+      ],
+      "spaceChoices": [
+        "O(n²)",
+        "O(n³)",
+        "O(n·L²)",
+        "O(n·L³)",
+        "O(2^(n/2))",
+        "O(n·2^(n/2))",
+        "O(2ⁿ)",
+        "O(n·2ⁿ)",
+        "O(n²·2ⁿ)",
+        "O(n·4ⁿ)"
+      ],
+      "timeOptions": [
+        "O(n³·k)",
+        "O(n·L³)",
+        "O(2ⁿ)",
+        "O(n²·2ⁿ)"
+      ],
+      "spaceOptions": [
+        "O(k³)",
+        "O(n·L²)",
+        "O(n·2^k)",
+        "O(2ⁿ)"
+      ],
+      "segments": [
+        {
+          "kind": "container",
+          "symbol": "Solution",
+          "startLine": 38,
+          "endLine": 38,
+          "lines": [
+            "class Solution:"
+          ]
+        },
+        {
+          "kind": "attempt",
+          "symbol": "concatenatedWords",
+          "startLine": 39,
+          "endLine": 87,
+          "lines": [
+            "    # ── Attempt 1 · 2026-09-09 ────────────────────────────────────────────",
+            "    def concatenatedWords(self, words: List[str]) -> List[str]:",
+            "        # so we construct trie for the words in here",
+            "        # it's pretty clear we need the shorter words in the front for us to build the Trie",
+            "        # so essentially for each word, if we reach a char that has isWord = True",
+            "        # that means we should consider this word as a result candidate",
+            "        root = TrieNode()",
+            "        ",
+            "        result = []",
+            "",
+            "        # Let's first put the words in the Trie",
+            "        for word in words:",
+            "            traversal = root",
+            "            for char in word:",
+            "                # if we do not have this char yet, add it",
+            "                if char not in traversal.children:",
+            "                    traversal.children[char] = TrieNode()",
+            "                traversal = traversal.children[char]",
+            "            traversal.isWord = True",
+            "",
+            "        # we use index to check the next shorter word's start index",
+            "        # count to track how many smaller words we've encountered",
+            "        @lru_cache(None)",
+            "        def dfs(word, root, index, count):",
+            "            # if we are out of bounds, return whether or not we have 2 or more count",
+            "            if index >= len(word):",
+            "                return count > 1",
+            "            traversal = root",
+            "            for i in range(index, len(word)):",
+            "                # if we never seen this char, no match, return False",
+            "                if word[i] not in traversal.children:",
+            "                  return False",
+            "                # move traversal to current char",
+            "                traversal = traversal.children[word[i]]",
+            "                # if this is a shorter word, we increment count and check the next word",
+            "                # we need to reset the trie node to root",
+            "                if traversal.isWord:",
+            "                    if dfs(word, root, i+1, count+1):",
+            "                        return True",
+            "            return False",
+            "",
+            "        for word in words:",
+            "            # we will use dfs to see if we found a word that has two words in it",
+            "            # we also need to do memoization since we need to re-check from root",
+            "            # each time we find a sub-word",
+            "            if dfs(word, root, 0, 0):",
+            "                result.append(word)",
+            "        ",
+            "        return result"
+          ]
+        }
+      ]
+    },
+    {
       "key": "15",
       "lcNumber": 15,
       "variant": null,
@@ -13583,7 +13986,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "timeOptions": [
         "O(n·k)",
@@ -13674,7 +14077,7 @@
         "O(2ⁿ)",
         "O(n·2ⁿ)",
         "O(n²·2ⁿ)",
-        "O(n·n!)"
+        "O(n·4ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -13686,7 +14089,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "timeOptions": [
         "O(n²)",
@@ -13778,7 +14181,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -13790,7 +14193,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(2^(n/2))"
       ],
       "timeOptions": [
         "O(log n)",
@@ -13870,7 +14273,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -13956,7 +14359,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -13968,7 +14371,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(log n)",
@@ -14078,7 +14481,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -14453,7 +14856,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -14546,7 +14949,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -14637,7 +15040,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -14649,7 +15052,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -14733,7 +15136,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -15004,7 +15407,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(n·2ⁿ)"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -15016,7 +15419,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -15062,7 +15465,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -15427,7 +15830,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(n log n)",
@@ -15473,7 +15876,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -15543,7 +15946,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "timeOptions": [
         "O(2ⁿ)",
@@ -15766,7 +16169,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -15942,7 +16345,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -15954,7 +16357,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -16012,7 +16415,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(log n)",
@@ -16175,7 +16578,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -16187,7 +16590,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -16233,7 +16636,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -16292,7 +16695,7 @@
         "O(n·α(n))",
         "O(n²)",
         "O(n² log n)",
-        "O(2^(n/2))"
+        "O(n³)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -16410,7 +16813,7 @@
         "O(n·α(n))",
         "O(n²)",
         "O(n² log n)",
-        "O(2^(n/2))"
+        "O(n³)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -16422,7 +16825,7 @@
         "O(n·α(n))",
         "O(n²)",
         "O(n² log n)",
-        "O(2^(n/2))"
+        "O(n³)"
       ],
       "timeOptions": [
         "O(1)",
@@ -16469,7 +16872,7 @@
         "O(n·α(n))",
         "O(n²)",
         "O(n² log n)",
-        "O(2^(n/2))"
+        "O(n³)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -16645,7 +17048,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -16756,8 +17159,8 @@
         "L": "length of the longest word"
       },
       "timeChoices": [
-        "O(n² log n)",
         "O(n·L²)",
+        "O(n·L³)",
         "O(2^(n/2))",
         "O(n·2^(n/2))",
         "O(2ⁿ)",
@@ -16769,6 +17172,7 @@
       ],
       "spaceChoices": [
         "O(n·L²)",
+        "O(n·L³)",
         "O(2^(n/2))",
         "O(n·2^(n/2))",
         "O(2ⁿ)",
@@ -16776,11 +17180,10 @@
         "O(n²·2ⁿ)",
         "O(4ⁿ/√n)",
         "O(n·4ⁿ)",
-        "O(n!)",
-        "O(n·n!)"
+        "O(n!)"
       ],
       "timeOptions": [
-        "O(n³·k)",
+        "O(n·L²)",
         "O(2ⁿ)",
         "O(n·2ⁿ)",
         "O(n!)"
@@ -16835,7 +17238,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(log n)",
@@ -16881,7 +17284,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -17010,7 +17413,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -17056,7 +17459,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -17114,7 +17517,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -17126,7 +17529,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(log n)",
@@ -17230,7 +17633,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -17288,7 +17691,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -17407,7 +17810,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -17700,7 +18103,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -17712,7 +18115,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "timeOptions": [
         "O(1)",
@@ -17830,7 +18233,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(1)",
@@ -17935,7 +18338,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -17947,7 +18350,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -17994,7 +18397,7 @@
         "O(n·α(n))",
         "O(n²)",
         "O(n² log n)",
-        "O(2^(n/2))"
+        "O(n³)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -18064,7 +18467,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "timeOptions": [
         "O(n log k)",
@@ -18226,7 +18629,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(n·2ⁿ)"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -18238,7 +18641,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -18343,7 +18746,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -18401,7 +18804,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -18413,7 +18816,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "timeOptions": [
         "O(log n)",
@@ -18472,7 +18875,7 @@
         "O(n·α(n))",
         "O(n²)",
         "O(n² log n)",
-        "O(2^(n/2))"
+        "O(n³)"
       ],
       "timeOptions": [
         "O(log n)",
@@ -18530,7 +18933,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(n log k)",
@@ -18754,7 +19157,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -18766,7 +19169,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -18871,7 +19274,7 @@
         "O(2ⁿ)",
         "O(n·2ⁿ)",
         "O(n²·2ⁿ)",
-        "O(n!)"
+        "O(n·4ⁿ)"
       ],
       "spaceChoices": [
         "O(n log n)",
@@ -18889,7 +19292,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·L³)"
       ],
       "spaceOptions": [
         "O(n·k)",
@@ -19164,7 +19567,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -19176,7 +19579,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(h)",
@@ -19409,7 +19812,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(1)",
@@ -19455,7 +19858,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -19467,7 +19870,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -19632,7 +20035,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -19867,7 +20270,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -19996,7 +20399,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(n)",
@@ -20101,7 +20504,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -20335,7 +20738,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -20347,7 +20750,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "timeOptions": [
         "O(1)",
@@ -20464,7 +20867,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "timeOptions": [
         "O(n log n)",
@@ -20522,7 +20925,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "timeOptions": [
         "O(n log n)",
@@ -20569,7 +20972,7 @@
         "O(n·α(n))",
         "O(n²)",
         "O(n² log n)",
-        "O(2^(n/2))"
+        "O(n³)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -20640,7 +21043,7 @@
         "O(n·α(n))",
         "O(n²)",
         "O(n² log n)",
-        "O(2^(n/2))"
+        "O(n³)"
       ],
       "timeOptions": [
         "O(1)",
@@ -20757,7 +21160,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(n log k)",
@@ -20861,7 +21264,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -20911,7 +21314,7 @@
         "k": "number of equal subsets"
       },
       "timeChoices": [
-        "O(n³·k)",
+        "O(k³)",
         "O(2^(n/2))",
         "O(n·2^(n/2))",
         "O(n·2^k)",
@@ -20978,7 +21381,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -21336,7 +21739,7 @@
         "O(n·n!)"
       ],
       "spaceChoices": [
-        "O(n² log n)",
+        "O(n³)",
         "O(2^(n/2))",
         "O(n·2^(n/2))",
         "O(2ⁿ)",
@@ -21391,7 +21794,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -21449,7 +21852,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -21461,7 +21864,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(1)",
@@ -21625,7 +22028,7 @@
         "O(n·α(n))",
         "O(n²)",
         "O(n² log n)",
-        "O(2^(n/2))"
+        "O(n³)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -21683,7 +22086,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -21695,7 +22098,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(1)",
@@ -21741,7 +22144,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -21918,7 +22321,7 @@
         "O(n³)",
         "O(n³·k)",
         "O(2^(n/2))",
-        "O(n·2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(n log n)",
@@ -21988,7 +22391,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(n)",
@@ -22106,7 +22509,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -22164,7 +22567,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(n)",
@@ -22577,7 +22980,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "timeOptions": [
         "O(m·n)",
@@ -22623,7 +23026,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -22635,7 +23038,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(h)",
@@ -22870,7 +23273,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "timeOptions": [
         "O(n)",
@@ -22916,7 +23319,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -22928,7 +23331,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "timeOptions": [
         "O(1)",
@@ -23282,7 +23685,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "timeOptions": [
         "O(1)",
@@ -23328,7 +23731,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -23340,7 +23743,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(log n)",
@@ -23386,7 +23789,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -23398,7 +23801,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -23692,7 +24095,7 @@
         "O(n³/k)",
         "O(n³)",
         "O(n³·k)",
-        "O(n·2^(n/2))"
+        "O(2^(n/2))"
       ],
       "timeOptions": [
         "O(n²)",
@@ -24035,7 +24438,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -24047,7 +24450,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(log n)",
@@ -24093,7 +24496,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -24105,7 +24508,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n²·2ⁿ)"
       ],
       "timeOptions": [
         "O(1)",
@@ -24166,13 +24569,13 @@
         "O(n·4ⁿ)"
       ],
       "timeOptions": [
-        "O(n³)",
+        "O(n³ + q)",
         "O(n·2^(n/2))",
         "O(n·2^k)",
         "O(n·2ⁿ)"
       ],
       "spaceOptions": [
-        "O(n³/k)",
+        "O(n³)",
         "O(2^(n/2))",
         "O(2ⁿ)",
         "O(n²·2ⁿ)"
@@ -24221,7 +24624,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(n log k)",
@@ -24446,7 +24849,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -24458,7 +24861,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "timeOptions": [
         "O(h)",
@@ -24504,7 +24907,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -24621,7 +25024,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -24691,7 +25094,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "timeOptions": [
         "O(1)",
@@ -24797,7 +25200,7 @@
         "O(n·α(n))",
         "O(n²)",
         "O(n² log n)",
-        "O(2^(n/2))"
+        "O(n³)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -24915,7 +25318,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "spaceChoices": [
         "O(1)",
@@ -25092,7 +25495,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(2ⁿ)"
       ],
       "spaceChoices": [
         "O(1)",
@@ -25104,7 +25507,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -25162,7 +25565,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2ⁿ)"
       ],
       "timeOptions": [
         "O(log n)",
@@ -25220,7 +25623,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(n·k)",
@@ -25573,7 +25976,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(1)",
@@ -25631,7 +26034,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2ⁿ)"
+        "O(2^(n/2))"
       ],
       "timeOptions": [
         "O(n·k)",
@@ -25866,7 +26269,7 @@
         "O(n²)",
         "O(n² log n)",
         "O(n³)",
-        "O(2^(n/2))"
+        "O(n·2^(n/2))"
       ],
       "timeOptions": [
         "O(n log n)",

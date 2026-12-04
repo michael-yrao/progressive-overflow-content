@@ -9,6 +9,22 @@
   "properties": {
     "schemaVersion": { "type": "integer", "const": 1 },
     "generatedAt": { "type": "string", "format": "date" },
+    "stressBudgetMs": { "type": "integer", "minimum": 1, "description": "Optional. Milliseconds one `stress` case may run in the viewer's browser before it fails as a time limit." },
+    "ratingRules": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Optional. Ordered, first match wins, no match means clean: the rules the page uses to pre-select the comfort rating from the facts it saw.",
+      "items": {
+        "type": "object",
+        "required": ["fact", "rating"],
+        "additionalProperties": false,
+        "properties": {
+          "fact": { "enum": ["solutionViewed", "hintShown", "wrongRuns", "tooSlowRuns"] },
+          "min": { "type": "integer", "minimum": 1, "description": "Required for the count facts (wrongRuns, tooSlowRuns), absent for the boolean ones." },
+          "rating": { "enum": ["clean", "shaky", "blank"] }
+        }
+      }
+    },
     "problems": {
       "type": "array",
       "description": "One entry per spec file, sorted by `number`.",
@@ -70,6 +86,45 @@
           "minItems": 1,
           "description": "At least one case has `example: true`.",
           "items": { "$ref": "#/definitions/case" }
+        },
+        "stress": {
+          "description": "Optional. Large timed cases: a seeded generator, or an exemption.",
+          "oneOf": [{ "$ref": "#/definitions/stressExempt" }, { "$ref": "#/definitions/stressCases" }]
+        }
+      }
+    },
+    "stressExempt": {
+      "type": "object",
+      "description": "A small-n problem whose intended solution is exponential: no large cases.",
+      "required": ["exempt"],
+      "additionalProperties": false,
+      "properties": { "exempt": { "type": "string", "minLength": 1 } }
+    },
+    "stressCases": {
+      "type": "object",
+      "description": "`gen` is Python source defining gen(rng, n, shape), run with rng = random.Random(seed), returning the positional argument list for one call. Never an example; no overlays.",
+      "required": ["gen", "cases"],
+      "additionalProperties": false,
+      "properties": {
+        "gen": { "type": "string", "minLength": 1 },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["seed", "n", "expected", "inputHash"],
+            "additionalProperties": false,
+            "properties": {
+              "seed": { "type": "integer" },
+              "n": { "type": "integer", "minimum": 1 },
+              "shape": { "type": "string" },
+              "expected": {
+                "type": ["number", "string", "boolean"],
+                "description": "The plain value when the result is one number, string or bool; otherwise `sha256:<hex>` of the result's canonical JSON, allowed only under compare exact with no tolerance."
+              },
+              "inputHash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "description": "sha256 of the generated argument list's canonical JSON (sorted keys, no spaces, UTF-8)." }
+            }
+          }
         }
       }
     },
@@ -197,8 +252,7 @@
         },
         "figureCells": {
           "type": "array",
-          "minItems": 1,
-          "description": "Optional, on an example case of a grid figure. [row, column] cells the figure draws as found.",
+          "description": "Optional, on an example case of a grid figure. [row, column] cells the figure draws as found; empty only when the case's expected is false (export_practice.py enforces it).",
           "items": {
             "type": "array",
             "minItems": 2,
