@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-07",
   "pool": [
     "O(1)",
     "O(log n)",
@@ -20175,6 +20175,64 @@
       ],
       "spaceOptions": [
         "O(log n)",
+        "O(h)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "segments": []
+    },
+    {
+      "key": "402",
+      "lcNumber": 402,
+      "variant": null,
+      "title": "Remove K Digits",
+      "url": "https://leetcode.com/problems/remove-k-digits/",
+      "file": null,
+      "symbol": null,
+      "attemptDate": null,
+      "difficulty": "Medium",
+      "category": "reference",
+      "isMiss": false,
+      "note": null,
+      "time": "O(n)",
+      "space": "O(n)",
+      "whyTime": "The loop over the n digits runs n times. Each digit is added to the result once and removed from it at most once, each at O(1): O(n). Time is O(n).",
+      "whySpace": "The result holds at most n digits. Space is O(n).",
+      "variables": {
+        "n": "length of num"
+      },
+      "timeChoices": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log log n)",
+        "O(n log n)",
+        "O(n·α(n))",
+        "O(n²)",
+        "O(n² log n)",
+        "O(n³)",
+        "O(2^(n/2))"
+      ],
+      "spaceChoices": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log log n)",
+        "O(n log n)",
+        "O(n·α(n))",
+        "O(n²)",
+        "O(n² log n)",
+        "O(n³)",
+        "O(n·2^(n/2))"
+      ],
+      "timeOptions": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "spaceOptions": [
+        "O(1)",
         "O(h)",
         "O(n)",
         "O(n²)"

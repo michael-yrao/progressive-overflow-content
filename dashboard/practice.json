@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-07",
   "stressBudgetMs": 3000,
   "ratingRules": [
     {
@@ -114406,6 +114406,353 @@
           "example": false
         }
       ]
+    },
+    {
+      "number": 402,
+      "title": "Remove K Digits",
+      "url": "https://leetcode.com/problems/remove-k-digits/",
+      "difficulty": "Medium",
+      "statement": "Given string num representing a non-negative integer num, and an integer k, return the smallest\npossible integer after removing k digits from num.\n\nExample 1:\n    Input:  num = \"1432219\", k = 3\n    Output: \"1219\"\n    Explanation: Remove the three digits 4, 3, and 2 to form the\n        new number 1219 which is the smallest.\n\nExample 2:\n    Input:  num = \"10200\", k = 1\n    Output: \"200\"\n    Explanation: Remove the leading 1 and the number is 200.\n        Note that the output must not contain leading zeroes.\n\nExample 3:\n    Input:  num = \"10\", k = 2\n    Output: \"0\"\n    Explanation: Remove all the digits from the number and it\n        is left with nothing which is 0.\n\nConstraints:\n    1 <= k <= num.length <= 10^5\n    num consists of only digits.\n    num does not have any leading zeroes except for the zero\n        itself.",
+      "stub": "from typing import List, Optional\n\n\nclass Solution:\n    def removeKdigits(self, num: str, k: int) -> str:\n        pass\n",
+      "entry": {
+        "className": "Solution",
+        "method": "removeKdigits"
+      },
+      "compare": "exact",
+      "figure": null,
+      "cases": [
+        {
+          "args": [
+            "1432219",
+            3
+          ],
+          "expected": "1219",
+          "example": true
+        },
+        {
+          "args": [
+            "10200",
+            1
+          ],
+          "expected": "200",
+          "example": true
+        },
+        {
+          "args": [
+            "10",
+            2
+          ],
+          "expected": "0",
+          "example": true
+        },
+        {
+          "args": [
+            "9",
+            1
+          ],
+          "expected": "0",
+          "example": false
+        },
+        {
+          "args": [
+            "112",
+            1
+          ],
+          "expected": "11",
+          "example": false
+        },
+        {
+          "args": [
+            "10",
+            1
+          ],
+          "expected": "0",
+          "example": false
+        },
+        {
+          "args": [
+            "100",
+            1
+          ],
+          "expected": "0",
+          "example": false
+        },
+        {
+          "args": [
+            "1234567890",
+            9
+          ],
+          "expected": "0",
+          "example": false
+        },
+        {
+          "args": [
+            "10001",
+            4
+          ],
+          "expected": "0",
+          "example": false
+        },
+        {
+          "args": [
+            "43214321",
+            4
+          ],
+          "expected": "1321",
+          "example": false
+        },
+        {
+          "args": [
+            "999999",
+            3
+          ],
+          "expected": "999",
+          "example": false
+        },
+        {
+          "args": [
+            "1000000",
+            3
+          ],
+          "expected": "0",
+          "example": false
+        },
+        {
+          "args": [
+            "2000",
+            2
+          ],
+          "expected": "0",
+          "example": false
+        },
+        {
+          "args": [
+            "123456",
+            3
+          ],
+          "expected": "123",
+          "example": false
+        },
+        {
+          "args": [
+            "654321",
+            3
+          ],
+          "expected": "321",
+          "example": false
+        },
+        {
+          "args": [
+            "5337",
+            2
+          ],
+          "expected": "33",
+          "example": false
+        },
+        {
+          "args": [
+            "1173",
+            2
+          ],
+          "expected": "11",
+          "example": false
+        },
+        {
+          "args": [
+            "100200",
+            1
+          ],
+          "expected": "200",
+          "example": false
+        },
+        {
+          "args": [
+            "12",
+            1
+          ],
+          "expected": "1",
+          "example": false
+        },
+        {
+          "args": [
+            "21",
+            1
+          ],
+          "expected": "1",
+          "example": false
+        },
+        {
+          "args": [
+            "1",
+            1
+          ],
+          "expected": "0",
+          "example": false
+        },
+        {
+          "args": [
+            "20",
+            1
+          ],
+          "expected": "0",
+          "example": false
+        },
+        {
+          "args": [
+            "1020304",
+            3
+          ],
+          "expected": "4",
+          "example": false
+        },
+        {
+          "args": [
+            "9100",
+            2
+          ],
+          "expected": "0",
+          "example": false
+        },
+        {
+          "args": [
+            "112233",
+            3
+          ],
+          "expected": "112",
+          "example": false
+        },
+        {
+          "args": [
+            "266487696",
+            3
+          ],
+          "expected": "247696",
+          "example": false
+        },
+        {
+          "args": [
+            "89",
+            2
+          ],
+          "expected": "0",
+          "example": false
+        },
+        {
+          "args": [
+            "3471",
+            2
+          ],
+          "expected": "31",
+          "example": false
+        },
+        {
+          "args": [
+            "124745891",
+            1
+          ],
+          "expected": "12445891",
+          "example": false
+        },
+        {
+          "args": [
+            "5858349",
+            6
+          ],
+          "expected": "3",
+          "example": false
+        },
+        {
+          "args": [
+            "36936",
+            2
+          ],
+          "expected": "336",
+          "example": false
+        },
+        {
+          "args": [
+            "8335",
+            1
+          ],
+          "expected": "335",
+          "example": false
+        },
+        {
+          "args": [
+            "39652",
+            4
+          ],
+          "expected": "2",
+          "example": false
+        },
+        {
+          "args": [
+            "2213",
+            4
+          ],
+          "expected": "0",
+          "example": false
+        },
+        {
+          "args": [
+            "9595202268",
+            1
+          ],
+          "expected": "595202268",
+          "example": false
+        },
+        {
+          "args": [
+            "296286026",
+            7
+          ],
+          "expected": "2",
+          "example": false
+        },
+        {
+          "args": [
+            "6238",
+            2
+          ],
+          "expected": "23",
+          "example": false
+        },
+        {
+          "args": [
+            "1069647",
+            5
+          ],
+          "expected": "4",
+          "example": false
+        },
+        {
+          "args": [
+            "824828",
+            1
+          ],
+          "expected": "24828",
+          "example": false
+        }
+      ],
+      "stress": {
+        "gen": "def gen(rng, n, shape):\n    if shape == \"equal\":\n        digit = rng.randint(1, 9)\n        return [str(digit) * n, n - 5]\n    digits = sorted(rng.randint(1, 9) for _ in range(n))\n    return [\"\".join(str(d) for d in digits), n - 5]\n",
+        "cases": [
+          {
+            "seed": 1,
+            "n": 10000,
+            "shape": "ascending",
+            "expected": "11111",
+            "inputHash": "sha256:2ac983b8893ba63245e9b3f86682782c0b72ed4750b84b07e38ae1aca9fc0ba9"
+          },
+          {
+            "seed": 2,
+            "n": 10000,
+            "shape": "equal",
+            "expected": "11111",
+            "inputHash": "sha256:74c66c4efcf9848d6f2af44e6e366c4222d9a1f7d1b7bdb5ea7e00fa61fbe5d3"
+          }
+        ]
+      }
     },
     {
       "number": 409,
