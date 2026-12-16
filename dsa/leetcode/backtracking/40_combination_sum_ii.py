@@ -29,6 +29,50 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-15 ──────────────
+    def combinationSum2_20261215(self, candidates: List[int], target: int) -> List[List[int]]:
+        # looking at example 1, we can notice we need to sort
+        # otherwise, we won't be able to easily determine whether to use or not use this number
+        # since we are finding combinations, this is backtracking
+        # [1,1,2,5,6,7,10]
+        # if each number can only be used once, that means we care for the index
+        # path: current path and current sum to prevent need to do sum(path)
+        # state: current index
+        # validity: if current sum + num at current index <= target, add it in, otherwise, don't choose it
+        # choice: 
+        # base case: if sum == target, add to result. if index >= len of candidates, return
+
+        result = []
+        
+        candidates.sort()
+
+        def backtrack(path, current_index, current_target):
+            # if this is a combination, add it
+            if current_target == 0:
+                result.append(path.copy())
+                return
+            # if this is not possible, do not add it
+            if current_index >= len(candidates):
+                return
+
+            # choose to use this index
+            if current_target - candidates[current_index] >= 0:
+                path.append(candidates[current_index])
+                current_target-=candidates[current_index]
+                backtrack(path, current_index + 1, current_target)
+                path.pop()
+                current_target+=candidates[current_index]
+            # we need to skip until we are not at the same number
+            # [1,1,7], if we don't do that, we end up with 2 [1,7]s
+            # first [1,7], the 1 comes from index 0
+            # second [1,7], the 1 comes from index 1
+            while current_index + 1 < len(candidates) and candidates[current_index] == candidates[current_index+1]:
+                current_index+=1
+            backtrack(path, current_index + 1, current_target)
+
+        backtrack([], 0, target)
+        return result
+
     # ── Attempt · 2026-10-12 ──────────────
     def combinationSum2_20261012(self, candidates: List[int], target: int) -> List[List[int]]:
         # numbers can only be used once and no duplicates
