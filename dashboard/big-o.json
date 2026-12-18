@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-17",
   "pool": [
     "O(1)",
     "O(log n)",
@@ -6536,8 +6536,8 @@
         {
           "kind": "attempt",
           "symbol": "networkDelayTime_20260922",
-          "startLine": 115,
-          "endLine": 148,
+          "startLine": 204,
+          "endLine": 237,
           "lines": [
             "    # ── Attempt · 2026-09-22 ──────────────",
             "    def networkDelayTime_20260922(self, times: List[List[int]], n: int, k: int) -> int:",

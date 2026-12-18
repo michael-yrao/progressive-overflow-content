@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-17",
   "entries": [
     {
       "key": "733:bfs",
@@ -3325,8 +3325,8 @@
         {
           "kind": "attempt",
           "symbol": "networkDelayTime_20260715",
-          "startLine": 453,
-          "endLine": 495,
+          "startLine": 542,
+          "endLine": 584,
           "lines": [
             "    def networkDelayTime_20260715(self, times: List[List[int]], n: int, k: int) -> int:",
             "        # Dijkstra's algorithm is a modified BFS",

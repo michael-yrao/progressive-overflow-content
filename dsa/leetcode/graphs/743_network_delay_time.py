@@ -42,6 +42,95 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-17 ──────────────
+    def networkDelayTime_20261217(self, times: List[List[int]], n: int, k: int) -> int:
+        # same idea as bellman ford below
+        # however, we always choose the smallest distance that's not yet finalized
+        distance = [math.inf] * (n + 1)
+        # 0 is not a real node, k is our starting node
+        distance[0] = 0
+        distance[k] = 0
+        # source -> (destination, distance)
+        adj_map = collections.defaultdict(list)
+        for src, dst, dist in times:
+            adj_map[src].append((dst,dist))
+
+        # need a visited set for dijkstra
+        visited = set()
+
+        def find_smallest_unvisited_node():
+            return_node = -1
+            return_value = math.inf
+            for i in range(1,n+1):
+                if i not in visited and distance[i] < return_value:
+                    return_value = distance[i]
+                    return_node = i
+            return return_node
+
+        i = 0
+        # in dijkstra, each iteration finalizes exactly one node, the current node
+        # therefore, we do n loops
+        while i < n:
+            # pick the distance with the smallest distance
+            current_node = find_smallest_unvisited_node()
+            # mark it as visited
+            visited.add(current_node)
+            # now we relax all nodes next to this node
+            # for each of its neighbors, check if we are able to do better than the current distance in the array
+            for dst, dist in adj_map[current_node]:
+                potential_distance = distance[current_node] + dist
+                # if this distance is better and we haven't visited dst
+                # we update it and we also add it to visited
+                if dst not in visited and distance[dst] > potential_distance:
+                    distance[dst] = potential_distance
+            i+=1
+
+        if max(distance) == math.inf:
+            return -1
+        return max(distance) # type: ignore        
+
+    # ── 2026-12-17 · Bellman-Ford (queue / SPFA) — unrated, no follow-up ──────────────
+    def networkDelayTime_20261217_bellmanFord(self, times: List[List[int]], n: int, k: int) -> int:
+        # minimum time to reach all nodes, dijkstra's or bellman ford
+        # dijkstra is a greedy algorithm where we start by assuming distance to all nodes is infinity except for the starting node
+        # this array now says it takes x to get to this node
+        # as we go through the adjacency map, we update the distance to all nodes if it is smaller than what is currently in the array
+        # this isn't dijkstra because we are just going through the graph
+        # based on what just went into the queue first
+
+        # n + 1 since nodes start at 1
+        distance = [math.inf] * (n + 1)
+        # 0 is not a real node, k is our starting node
+        distance[0] = 0
+        distance[k] = 0
+        # source -> (destination, distance)
+        adj_map = collections.defaultdict(list)
+        for src, dst, dist in times:
+            adj_map[src].append((dst,dist))
+        # now we use an iterative BFS to traverse through from the starting node
+        queue = collections.deque()
+        queue.append(k)
+        # while we can still go to nodes
+        # traverse to all nodes closest to the current node
+        while queue:
+            # get the current node we are looking at
+            current_node = queue.popleft()
+            # if current_node is infinite, go next
+            if distance[current_node] == math.inf:
+                continue
+            # for each of its neighbors, check if we are able to do better than the current distance in the array
+            for dst, dist in adj_map[current_node]:
+                potential_distance = distance[current_node] + dist
+                # if this distance is better, we update it
+                # and we also add it to the queue
+                if distance[dst] > potential_distance:
+                    distance[dst] = potential_distance
+                    queue.append(dst)
+        # check if we were able to visit all nodes
+        if max(distance) == math.inf:
+            return -1
+        return max(distance) # type: ignore
+
     # ── Attempt · 2026-09-25 ──────────────
     def networkDelayTime_20260925(self, times: List[List[int]], n: int, k: int) -> int:
         # array based dijkstra ; similar to Prim's MST build
