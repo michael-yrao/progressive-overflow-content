@@ -25,6 +25,36 @@ from typing import List
 
 class Solution:
 
+    # ── Attempt · 2026-12-18 ──────────────
+    def subarraySum_20261218(self, nums: List[int], k: int) -> int:
+        # number of contiguous subarrays whose sum equals k
+        # so we need to find all combinations but we don't care about what those combinations are
+        # we care only about how many there are
+        # subarray sum is prefix sum
+        # normally for prefix sum, we'd just create the prefix array first
+        # then we count prefix[j] - prefix[i] that gives us the target
+        # but that takes us to O(n^2) time
+        # instead, we can simulate that same equation
+        # prefix[j] is the running sum
+        # prefix[i] is what we are looking for
+        # we can simulate this like two sum
+        # so keep track of diff in a map
+        counter = 0
+        
+        diff_map = {}
+        # if exact match, add it in
+        diff_map[0] = 1
+        
+        running_sum = 0
+        for num in nums:
+            running_sum+=num
+            # look for the diff of running_sum and k in the map
+            diff = running_sum - k
+            counter+=diff_map.get(diff,0)
+            diff_map[running_sum] = diff_map.get(running_sum,0) + 1
+
+        return counter
+
     # ── Attempt · 2026-09-27 ──────────────
     def subarraySum_20260927(self, nums: List[int], k: int) -> int:
         # number of subarrays equalling k
