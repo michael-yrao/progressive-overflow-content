@@ -21,6 +21,38 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-18 ──────────────
+    def generateParenthesis_20261218(self, n: int) -> List[str]:
+        # all combinations, backtracking
+        # question now is what makes each one valid
+        # path: current path
+        # state: number of open and number of close parentheses
+        # validity: we can never have a closed parentheses without an open
+        # we can also never have more than n number of each
+        # if open < n, can choose open
+        # if closed < open and closed < n, can choose closed
+        # choice: 
+        # base case: if len of path is n * 2, add to result
+
+        result = []
+
+        def backtrack(path, open, closed):
+            if len(path) == n * 2:
+                # path is a string, it is already immutable
+                # no need to create copy
+                result.append(path)
+                return
+
+            # choice #1, choose open
+            if open < n:
+                backtrack(path+'(',open+1,closed)
+            # choice #2, choose closed
+            if closed < open and closed < n:
+                backtrack(path+')',open,closed+1)
+
+        backtrack('',0,0)
+        return result
+
     # ── Attempt · 2026-10-01 ──────────────
     def generateParenthesis_20261001(self, n: int) -> List[str]:
         # path: current parentheses

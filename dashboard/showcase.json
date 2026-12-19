@@ -7388,8 +7388,8 @@
         {
           "kind": "attempt",
           "symbol": "generateParenthesis",
-          "startLine": 84,
-          "endLine": 118,
+          "startLine": 116,
+          "endLine": 150,
           "lines": [
             "    # ── Attempt 1 · 2026-09-19 ────────────────────────────────────────────",
             "    def generateParenthesis(self, n: int) -> List[str]:",
