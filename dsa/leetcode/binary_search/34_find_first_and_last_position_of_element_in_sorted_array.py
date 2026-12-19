@@ -34,6 +34,54 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-18 ──────────────
+    def searchRange_20261218(self, nums: List[int], target: int) -> List[int]:
+        # non-deceasing is just increasing with potential for duplicates
+        # finding start and end of a given value means we want to do min boundary and max boundary binary search
+        # for both min and max boundary, l is where we end up with our solution
+        n = len(nums)
+
+        if n == 0:
+            return [-1,-1]
+        
+        def min_binary_search():
+            l, r = 0, n - 1
+            
+            while l < r:
+                m = (l + r) // 2
+                # [5,7,7,8,8,10]
+                #  l     m   r
+                # min boundary, thus we prioritize lower bounds
+                # so if m is equal or bigger than target, we want to move the array to the left
+                if nums[m] >= target:
+                    r = m
+                else:
+                    # now because we know nums[m] < target, we move l up
+                    l = m + 1
+            return l
+        
+        def max_binary_search():
+            l, r = 0, n - 1
+            
+            while l < r:
+                m = (l + r + 1) // 2
+                # [5,7,7,8,8,10]
+                #  l     m   r 
+                # max boundary, thus we prioritize upper bounds
+                # so if m is equal or smaller than target, we want to move the array to the right
+                if nums[m] <= target:
+                    l = m
+                else:
+                    r = m - 1
+            return l
+
+
+        min_bound = min_binary_search()
+        max_bound = max_binary_search()
+        if nums[min_bound] == target and nums[max_bound] == target:
+            return [min_bound, max_bound]
+        return [-1,-1]
+
     # ── Attempt · 2026-09-26 ──────────────
     def searchRange_20260926(self, nums: List[int], target: int) -> List[int]:
         # binary search, first and last means we do both min boundary and max boundary
