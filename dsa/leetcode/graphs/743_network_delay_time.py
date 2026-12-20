@@ -42,6 +42,53 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-19 ──────────────
+    def networkDelayTime_20261219(self, times: List[List[int]], n: int, k: int) -> int:
+        # positive edges, min time, dijkstra
+        # distance array where distance to all is infinite
+        # except for the starting node
+        # then we greedily mark the smallest distance one as visited
+        # relax all nodes relative to that node
+        # repeat until we've done it for all adjacency
+        
+        adj_map = collections.defaultdict(list)
+
+        for src, dst, distance in times:
+            adj_map[src].append((dst, distance))
+
+        # nodes start at 1, thus n + 1
+        distance = [math.inf] * (n + 1)
+        # 0th node is invalid, make sure to exclude it
+        distance[0] = 0
+        # starting node is zero distance to get to
+        distance[k] = 0
+
+        visited = set()
+
+        def get_smallest_unvisited_node():
+            smallest_node = -1
+            smallest_node_value = math.inf
+            for i in range(1, n + 1):
+                if i not in visited and distance[i] < smallest_node_value:
+                    smallest_node = i
+                    smallest_node_value = distance[i]
+            return smallest_node
+        
+        # try to mark one node as completed each time
+        for _ in range(n):
+            next_node = get_smallest_unvisited_node()
+            # mark this node as visited
+            visited.add(next_node)
+            # relax nodes relative to this node
+            for neighbor, neighbor_weight in adj_map[next_node]:
+                potential_distance = distance[next_node] + neighbor_weight
+                if neighbor not in visited and distance[neighbor] > potential_distance:
+                    distance[neighbor] = potential_distance
+
+        if max(distance) == math.inf:
+            return -1
+        return max(distance)
+
     # ── Attempt · 2026-12-17 ──────────────
     def networkDelayTime_20261217(self, times: List[List[int]], n: int, k: int) -> int:
         # same idea as bellman ford below
