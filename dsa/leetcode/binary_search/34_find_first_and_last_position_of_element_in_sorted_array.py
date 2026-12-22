@@ -34,6 +34,58 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-21 ──────────────
+    def searchRange_20261221(self, nums: List[int], target: int) -> List[int]:
+        # find first occurence and last occurence of a number
+        # first occurence is min boundary
+        # last occurence is max boundary
+        # now what is the difference between these two things
+        # [5,7,7,8,8,8,10]; 8
+        #  l     m     r
+        # if we are looking for min boundary here
+        # what tells us that nums[m] is good to keep or not
+        # its equal to the number, so it must be a candidate
+        # since we want to minimize it, if it equals, we go left
+        # if it is smaller, we obviously go up, so greater or equal go left
+        # now for upper bound, we start at the middle 8, we keep it as candidate and go right to maximize the boundary
+        # if the number is smaller, we go up
+        # if number is bigger, we go down
+
+        if len(nums) == 0:
+            return [-1,-1]
+
+        def min_bound_search():
+            l, r = 0, len(nums) - 1
+            while l < r:
+                
+                m = (l + r) // 2
+                # greater or equal, go left, keeping this as candidate
+                if nums[m] >= target:
+                    r = m
+                # m is smaller, so we ignore this number and go up
+                else:
+                    l = m + 1
+            return l
+
+        def max_bound_search():
+            l, r = 0, len(nums) - 1
+            while l < r:
+                m = (l + r + 1) // 2
+                # if smaller or equal, go up to maximize the boundary
+                if nums[m] <= target:
+                    l = m
+                # if bigger, we just move down
+                else:
+                    r = m - 1
+            return l
+
+        min_index = min_bound_search()
+        max_index = max_bound_search()
+
+        if nums[min_index] == target and nums[max_index] == target:
+            return [min_index, max_index]
+        return [-1,-1]
+
     # ── Attempt · 2026-12-18 ──────────────
     def searchRange_20261218(self, nums: List[int], target: int) -> List[int]:
         # non-deceasing is just increasing with potential for duplicates
