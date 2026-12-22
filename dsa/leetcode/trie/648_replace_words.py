@@ -57,7 +57,56 @@ class TrieNode:
         self.isWord = False
 
 
+class TrieNode_20261221:
+    def __init__(self):
+        self.isWord = False
+        self.children = {}
+
+
 class Solution:
+
+    # ── Attempt · 2026-12-21 ──────────────
+    def replaceWords_20261221(self, dictionary: List[str], sentence: str) -> str:
+        # this is Trie, we build the Trie out of the dictionary
+        # then we form the match based on each word and letter in sentence
+        result = []
+        trie = TrieNode_20261221()
+        # populate the trie
+        for word in dictionary:
+            # we go back up top each iteration, so keep a pointer for trie
+            pointer = trie
+            for char in word:
+                if char not in pointer.children:
+                    pointer.children[char] = TrieNode_20261221()
+                pointer = pointer.children[char]
+            pointer.isWord = True
+
+        def find_replaced_word(word):
+            # go through this word
+            # if there is no match anywhere, just return it
+            pointer = trie
+            for i in range(len(word)):
+                char = word[i]
+                # if match, go next
+                if char in pointer.children:
+                    pointer = pointer.children[char]
+                    if pointer.isWord:
+                        return word[:i+1] 
+                # if no match, break out of the loop
+                else:
+                    break
+            return word
+        
+        # now that we populated the trie, split the sentence based on the spaces shown in the example
+        sentence_words = sentence.split()
+
+        for word in sentence_words:
+            matched_word = find_replaced_word(word)
+            result.append(matched_word)
+
+        # convert the result back to a string
+        
+        return " ".join(result)
 
     # ── Attempt · 2026-10-20 ──────────────
     def replaceWords_20261020(self, dictionary: List[str], sentence: str) -> str:

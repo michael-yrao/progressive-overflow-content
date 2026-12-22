@@ -34,6 +34,56 @@ class ListNode:
         self.next = next
 class Solution:
 
+    # ── Attempt · 2026-12-21 ──────────────
+    def addTwoNumbers_20261221(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
+        # we are given each number in reverse order
+        # so we just add from the beginning while both exist
+        # do carries, then when it is no longer available, we just append the other
+        # we use a dummy header because we are creating a linked list
+        
+        dummy_header = ListNode(-1)        
+        l1_ptr = l1
+        l2_ptr = l2
+        dummy_ptr = dummy_header
+        carry = 0
+        while l1_ptr and l2_ptr:
+            current_value = l1_ptr.val + l2_ptr.val + carry
+            if current_value >= 10:
+                carry = 1
+            else:
+                carry = 0
+            current_value = (current_value) % 10
+            dummy_ptr.next = ListNode(current_value)
+            l1_ptr = l1_ptr.next
+            l2_ptr = l2_ptr.next
+            dummy_ptr = dummy_ptr.next
+            
+        # now that one of them is not existing
+        # just put the rest into the list
+        # actually they are the same code, so let's just write a helper
+        def extend_linked_list(ptr):
+            # we use variables not in this function, need to do nonlocal
+            nonlocal carry, dummy_ptr
+            while ptr:
+                current_value = ptr.val + carry
+                if current_value >= 10:
+                    carry = 1
+                else:
+                    carry = 0
+                current_value = (current_value) % 10
+                dummy_ptr.next = ListNode(current_value)
+                ptr = ptr.next
+                dummy_ptr = dummy_ptr.next
+
+        extend_linked_list(l1_ptr)
+        extend_linked_list(l2_ptr)
+
+        # handle left over carry
+        if carry == 1:
+            dummy_ptr.next = ListNode(carry)
+
+        return dummy_header.next
+
     # ── Attempt · 2026-08-04 ──────────────
     def addTwoNumbers_20260804(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
         # the numbers are reversed

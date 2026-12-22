@@ -4475,8 +4475,8 @@
         {
           "kind": "attempt",
           "symbol": "addTwoNumbers_20260705_elegant",
-          "startLine": 144,
-          "endLine": 172,
+          "startLine": 194,
+          "endLine": 222,
           "lines": [
             "    def addTwoNumbers_20260705_elegant(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:",
             "        # slightly cleaner version of linked list arithmetic",
@@ -5804,8 +5804,8 @@
         {
           "kind": "attempt",
           "symbol": "maxPathSum",
-          "startLine": 123,
-          "endLine": 144,
+          "startLine": 149,
+          "endLine": 170,
           "lines": [
             "    def maxPathSum(self, root: Optional[TreeNode]) -> int:",
             "        # so this is definitely DFS since we can only go down a path and not repeat",
@@ -8557,8 +8557,8 @@
         {
           "kind": "container",
           "symbol": "Solution",
-          "startLine": 60,
-          "endLine": 60,
+          "startLine": 66,
+          "endLine": 66,
           "lines": [
             "class Solution:"
           ]
@@ -8566,8 +8566,8 @@
         {
           "kind": "attempt",
           "symbol": "replaceWords",
-          "startLine": 213,
-          "endLine": 250,
+          "startLine": 262,
+          "endLine": 299,
           "lines": [
             "    def replaceWords(self, dictionary: List[str], sentence: str) -> str:",
             "        # create a Trie for the dictionary",
