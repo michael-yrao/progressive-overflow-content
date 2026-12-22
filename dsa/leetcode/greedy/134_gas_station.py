@@ -30,6 +30,33 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-21 ──────────────
+    def canCompleteCircuit_20261221(self, gas: List[int], cost: List[int]) -> int:
+        # how do we maximize our gas here
+        # gas is positive, cost is negative
+        # [1,2,3,4,5]
+        # [-3,-4,-5,-1,-2]
+        # [-2,-2,-2,3,3]
+        # we definitely cannot finish if sum(gas) < sum(cost)
+        # now, where to start?
+        # we obviously cannot start where total is less than 0
+        # ah this is just that algorithm where if we fall below 0, reset
+
+        if sum(gas) < sum(cost):
+            return -1
+
+        starting_index = 0
+        total_gas = 0
+
+        for i in range(len(gas)):
+            current_gas = gas[i] - cost[i]
+            total_gas+=current_gas
+            if total_gas < 0:
+                starting_index = i + 1
+                total_gas = 0
+        
+        return starting_index
+
     # ── Attempt · 2026-11-03 ──────────────
     def canCompleteCircuit_20261103(self, gas: List[int], cost: List[int]) -> int:
         # this is just Kadane's algorithm disguised

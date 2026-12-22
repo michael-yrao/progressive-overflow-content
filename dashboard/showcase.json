@@ -8013,8 +8013,8 @@
         {
           "kind": "attempt",
           "symbol": "gasStation_20260921",
-          "startLine": 79,
-          "endLine": 105,
+          "startLine": 106,
+          "endLine": 132,
           "lines": [
             "    # ── Attempt · 2026-09-21 ──────────────",
             "    def gasStation_20260921(self, gas: List[int], cost: List[int]) -> int:",
