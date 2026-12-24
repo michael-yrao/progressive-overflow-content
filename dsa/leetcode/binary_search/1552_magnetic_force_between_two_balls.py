@@ -18,6 +18,48 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-23 ──────────────
+    def maxDistance_20261223(self, position: List[int], ball_count: int) -> int:
+        # maximizing the min = binary search
+        # count of position just tells how many buckets we have
+        # but the position values themselves are important
+        # what is also very important is the order of the position
+        # 1. we should have it sorted if it is not
+        # now we know the index is not important, but the value is
+        # 2. we know we always place at the first ball, say we are targetting x for the min distance, we will try to place a ball every x away until we hit m
+        # then we keep going until we maximize this value
+        # maximizing = max boundary binary search
+        
+        position.sort()
+
+        # keep getting this wrong, we are doing boundary on the answer
+        # which is between 1 and position[-1] - position[0]
+        l, r = 1, position[-1] - position[0]
+
+        def can_achieve(distance):
+            # we always place a ball at te first value
+            num_balls = 1
+            latest_ball = position[0]
+            # go from this value and place distance and plus until we hit m balls
+            for i in range(1,len(position)):
+                # if current position - latest ball position is >= distance, we can place a ball
+                if position[i] - latest_ball >= distance:
+                    num_balls+=1
+                    latest_ball = position[i]
+            return num_balls >= ball_count
+            
+        
+        while l < r:
+            m = (l + r + 1) // 2
+            # if possible, keep as an answer
+            # go up so we can try to maximize it
+            if can_achieve(m):
+                l = m
+            else:
+                r = m - 1
+
+        return l
+
     # ── Attempt · 2026-11-30 ──────────────
     def maxDistance_20261130(self, position: List[int], m: int) -> int:
         # number of balls are always 2 or more

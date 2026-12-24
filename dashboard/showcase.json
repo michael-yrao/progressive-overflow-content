@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-23",
   "entries": [
     {
       "key": "733:bfs",
@@ -9161,8 +9161,8 @@
         {
           "kind": "attempt",
           "symbol": "maxDistance_20260922",
-          "startLine": 137,
-          "endLine": 177,
+          "startLine": 179,
+          "endLine": 219,
           "lines": [
             "    # ── Attempt · 2026-09-22 ──────────────",
             "    def maxDistance_20260922(self, position: List[int], m: int) -> int:",
