@@ -34,6 +34,36 @@ from typing import Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-28 ──────────────
+    def maxPathSum_20261228(self, root: Optional[TreeNode]) -> int:
+        # we have a few choices here
+        # left, right, left + right
+        # we don't care for either sides if they are negative
+        # we can't just blindly add left and right but this is clearly postorder
+        # since we have to get the leaf first to get the children's sum
+        # we need a max, so we need a helper and an outside variable
+        max_path = -math.inf
+
+        def postorder_dfs(node):
+            nonlocal max_path
+            # hit the bottom, return 0
+            if not node:
+                return 0
+
+            # first run to return here would be at the leaf
+            # we don't care for negatives so do max of 0 and the value
+            left_value = max(0,postorder_dfs(node.left))
+            right_value = max(0,postorder_dfs(node.right))
+
+            # update max path
+            max_path = max(max_path, node.val + left_value + right_value)
+            
+            # pass max of either of these + current node back up to caller
+            return node.val + max(left_value, right_value)
+
+        postorder_dfs(root)
+        return max_path
+
     # ── Attempt · 2026-12-04 ──────────────
     def maxPathSum_20261204(self, root: Optional[TreeNode]) -> int:
         # we are saying we want to do the max sum of left + parent + max sum of right and keep track of a maximum value

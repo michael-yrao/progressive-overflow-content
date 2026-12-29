@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23",
+  "generatedAt": "2026-12-28",
   "entries": [
     {
       "key": "733:bfs",
@@ -5804,8 +5804,8 @@
         {
           "kind": "attempt",
           "symbol": "maxPathSum",
-          "startLine": 149,
-          "endLine": 170,
+          "startLine": 179,
+          "endLine": 200,
           "lines": [
             "    def maxPathSum(self, root: Optional[TreeNode]) -> int:",
             "        # so this is definitely DFS since we can only go down a path and not repeat",
