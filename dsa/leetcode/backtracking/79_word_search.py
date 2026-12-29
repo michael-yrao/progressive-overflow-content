@@ -31,6 +31,54 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-28 ──────────────
+    def exist_20261228(self, board: List[List[str]], word: str) -> bool:
+        # first natural thought goes to dfs or backtracking
+        # we will do backtracking today
+        # 1. go until we find something matching the first letter of the word we are looking for
+        # 2. once we find that, start backtracking
+        # since we are in a graph, we need a way to check if we used the node already
+        # path: current path so far
+        # state: current row and col and a set to tell us whether or not we have already used this then just use len of path to get next value
+        # validity/choice: if match, choose, if no match, do not choose
+        # base case: hmm, we cannot just return true here. We need to store it somehow
+        # if we go out of bounds, return
+
+        rows, cols = len(board), len(board[0])
+        
+        path_exists = False
+
+        def backtrack(path,visited,row,col):
+            nonlocal path_exists
+            # found a path, set true and return
+            if len(path) == len(word):
+                path_exists = True
+                return
+            # out of bound, return
+            if (row,col) in visited or row < 0 or row >= rows or col < 0 or col >= cols:
+                return
+
+            # otherwise, check if we can use current node for path
+            if board[row][col] == word[len(path)]:
+                path.append(board[row][col])
+                visited.add((row,col))
+                # check all neighbors
+                backtrack(path,visited,row+1,col)
+                backtrack(path,visited,row-1,col)
+                backtrack(path,visited,row,col+1)
+                backtrack(path,visited,row,col-1)
+                visited.remove((row,col))
+                path.pop()
+
+        for i in range(rows):
+            for j in range(cols):
+                if board[i][j] == word[0]:
+                    backtrack([],set(),i,j)
+                    if path_exists:
+                        return True
+
+        return False
+
     # ── Attempt · 2026-11-02 ──────────────
     def exist_20261102(self, board: List[List[str]], word: str) -> bool:
         # we need to be able to backtrack in case we see letters that are there but not the full word
