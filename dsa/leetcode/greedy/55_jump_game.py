@@ -21,6 +21,24 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-28 ──────────────
+    def canJump_20261228(self, nums: List[int]) -> bool:
+        # we care for whether or not we can jump here
+        # and not how we jump
+        # so what we can do is go backwards
+        # and if we can get our goalpost moved to the beginning, we are good
+        # now what is the rule to move
+        # 1. can the previous node get to the goal
+
+        goal = len(nums) - 1
+        for i in range(len(nums)-1,-1,-1):
+            # check if current node can reach goal
+            # if it can, set the goal to current node
+            if i + nums[i] >= goal:
+                goal = i
+
+        return goal <= 0
+
     # ── Attempt · 2026-10-05 ──────────────
     def jumpGame_20261005(self, nums: List[int]) -> bool:
         # we are just trying to see if we can reach len - 1

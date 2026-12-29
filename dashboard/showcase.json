@@ -7598,8 +7598,8 @@
         {
           "kind": "attempt",
           "symbol": "jumpGame",
-          "startLine": 100,
-          "endLine": 120,
+          "startLine": 118,
+          "endLine": 138,
           "lines": [
             "    # ── Attempt 1 · 2026-09-05 ────────────────────────────────────────────",
             "    def jumpGame(self, nums: List[int]) -> bool:",
