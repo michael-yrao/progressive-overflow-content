@@ -31,6 +31,45 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-28 ──────────────
+    def letterCombinations_20261228(self, digits: str) -> List[str]:
+        # combination, this is backtracking
+        # we first need to create a map that simulates the digit to letters mapping
+        # then we fill out our backtracking guideline
+        # path: current path
+        # state: n/a, we don't need a current index because the len of path tells us
+        # validity/choice: we cannot just choose and not choose. we need to do every value in the current map[i], so when we are at index 0, we need to choose every single one of the map values
+        # base case: len(path) == len(digits), add to result
+
+        digit_map = {
+            '2': ['a', 'b', 'c'],
+            '3': ['d', 'e', 'f'],
+            '4': ['g', 'h', 'i'],
+            '5': ['j', 'k', 'l'],
+            '6': ['m', 'n', 'o'],
+            '7': ['p', 'q', 'r', 's'],
+            '8': ['t', 'u', 'v'],
+            '9': ['w', 'x', 'y', 'z']
+        }
+        
+        result = []
+
+        def backtrack(path):
+            if len(path) == len(digits):
+                result.append("".join(path.copy()))
+                return
+
+            current_digit = digits[len(path)]
+
+            # go through the list of digit_map[current_digit]
+            for char in digit_map[current_digit]:
+                path.append(char)
+                backtrack(path)
+                path.pop()
+
+        backtrack([])
+        return result
+
     # ── Attempt · 2026-10-20 ──────────────
     def letterCombinations_20261020(self, digits: str) -> List[str]:
         # combinations = backtracking
