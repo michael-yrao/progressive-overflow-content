@@ -34,6 +34,55 @@ class ListNode:
         self.next = next
 class Solution:
 
+    # ── Attempt · 2026-12-31 ──────────────
+    def addTwoNumbers_20261231(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
+        # since it is in reverse order
+        # we need pointers at each without going to the end
+        # we are returning a linked list, so we need to create a new list
+        # this means we should use a dummy node
+        # keep track of a carry
+        # add until and condition fails on the two pointers
+        # then put the longer one at the end
+
+        dummy = ListNode(-1)
+
+        l1_ptr, l2_ptr = l1, l2
+        
+        result_ptr = dummy
+        
+        carry = 0
+        
+        while l1_ptr and l2_ptr:
+            # use the current carry before setting it
+            current_value = (l1_ptr.val + l2_ptr.val + carry) % 10
+            # set the carry for next run
+            carry = (l1_ptr.val + l2_ptr.val + carry) // 10
+            result_ptr.next = ListNode(current_value)
+            result_ptr = result_ptr.next
+            l1_ptr = l1_ptr.next
+            l2_ptr = l2_ptr.next
+
+        # now that we know there is only one list left, we just do the same thing again
+
+        def append_list(node):
+            nonlocal carry, result_ptr
+            while node:
+                current_value = (node.val + carry) % 10
+                carry = (node.val + carry) // 10
+                result_ptr.next = ListNode(current_value)
+                result_ptr = result_ptr.next
+                node = node.next
+
+        append_list(l1_ptr)
+        append_list(l2_ptr)
+
+        # now for scenario of [9] + [1], we need to append something in front still
+        # so if we see carry is 1, we append 1 to the end
+        if carry == 1:
+            result_ptr.next = ListNode(1)
+
+        return dummy.next
+
     # ── Attempt · 2026-12-21 ──────────────
     def addTwoNumbers_20261221(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
         # we are given each number in reverse order

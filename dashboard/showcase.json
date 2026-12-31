@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-31",
   "entries": [
     {
       "key": "733:bfs",
@@ -4475,8 +4475,8 @@
         {
           "kind": "attempt",
           "symbol": "addTwoNumbers_20260705_elegant",
-          "startLine": 194,
-          "endLine": 222,
+          "startLine": 243,
+          "endLine": 271,
           "lines": [
             "    def addTwoNumbers_20260705_elegant(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:",
             "        # slightly cleaner version of linked list arithmetic",
