@@ -40,6 +40,51 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-31 ──────────────
+    def combinationSum_20261231(self, candidates: List[int], target: int) -> List[List[int]]:
+        # all combinations, so clearly backtracking
+        # now we want unique combinations, and same number can be chosen multiple times
+        # so we should sort first so we can easily tell whether we use this element or not
+        # also this means duplicate numbers are pretty much useless, so we just skip over them if we see them
+        # this would be good to do choose or not choose on current node
+        # path: current set of numbers
+        # state: we need to know which node we are trying to decide to use, so current index, current total sum or maybe the current goal. let's go with current total
+        # validity/choice: if using this number does not go over the target, use it, otherwise do not. and move the pointer to the first index that is not equal to it
+        # base case: if total sum equals target, add to result and return to the stack call, if index goes past candidates, return to the stack call
+
+        result = []
+
+        len_candidates = len(candidates)
+        
+        candidates.sort()
+
+        def backtrack(path, current_index, current_total):
+            # base cases
+            if current_total == target:
+                result.append(path.copy())
+                return
+            if current_index >= len_candidates:
+                return
+
+            # validity/choices
+            # choose to use this node
+            if current_total + candidates[current_index] <= target:
+                path.append(candidates[current_index])
+                current_total+=candidates[current_index]
+                # do not move the index since we can still use it
+                backtrack(path,current_index,current_total)
+                path.pop()
+                current_total-=candidates[current_index]
+            # skip until current index is no longer same as current number
+            original_number = candidates[current_index]
+            while current_index < len_candidates and candidates[current_index] == original_number:
+                current_index+=1
+            backtrack(path,current_index,current_total)
+
+        backtrack([],0,0)
+
+        return result
+
     # ── Attempt · 2026-10-05 ──────────────
     def combinationSum_20261005(self, candidates: List[int], target: int) -> List[List[int]]:
         # first thing to note is to sort
