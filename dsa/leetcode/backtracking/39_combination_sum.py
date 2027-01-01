@@ -42,6 +42,10 @@ class Solution:
 
     # ── Attempt · 2026-12-31 ──────────────
     def combinationSum_20261231(self, candidates: List[int], target: int) -> List[List[int]]:
+        # Time: O(2^(n+d)) — sorting gives us O(nlogn), target / min gives us d, and that is the max
+        #   for choice where we choose the digit and then n for the choices we choose to skip so
+        #   O(nlogn + 2^(n+d))
+        # Space: O(n + d) — call stack is at most d + n
         # all combinations, so clearly backtracking
         # now we want unique combinations, and same number can be chosen multiple times
         # so we should sort first so we can easily tell whether we use this element or not
