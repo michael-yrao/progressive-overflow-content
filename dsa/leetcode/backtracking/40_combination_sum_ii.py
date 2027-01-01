@@ -29,6 +29,48 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2026-12-31 ──────────────
+    def combinationSum2_20261231(self, candidates: List[int], target: int) -> List[List[int]]:
+        # Time: O(2^(n+d)) — same as original combination sum
+        # Space: O(n + d) — same as original combination sum
+        # similar to what we just did in the first combination sum
+        # but this time, we are not allowed to re-use the same element multiple times
+        # however, we still have duplicates
+        # so we still sort
+        # it is a similar case where we choose or not choose to use the current element
+        # issue becomes that in example 1, if we add 1 more 1 in there, we get duplicate answers, we solve this by adding a skip condition when we do not choose to use the value
+        # path: current path
+        # state: current index, current total
+        # validity/choice: if current toal has not passed target, choose. otherwise, do not
+        # base case: if sum matches, add and return to stack. if index passes len, return to stack
+
+        candidates.sort()
+        len_candidates = len(candidates)
+        result = []
+
+        def backtrack(path, current_index, current_total):
+            if current_total == target:
+                result.append(path.copy())
+                return
+            if current_index >= len_candidates:
+                return
+
+            # if sum is less or equal, choose it
+            if current_total + candidates[current_index] <= target:
+                path.append(candidates[current_index])
+                current_total+=candidates[current_index]
+                # we cannot use the same index again, so we move forward
+                backtrack(path,current_index+1,current_total)
+                path.pop()
+                current_total-=candidates[current_index]
+            original_value = candidates[current_index]
+            while current_index < len_candidates and candidates[current_index] == original_value:
+                current_index+=1
+            backtrack(path,current_index,current_total)
+
+        backtrack([],0,0)
+        return result
+
     # ── Attempt · 2026-12-15 ──────────────
     def combinationSum2_20261215(self, candidates: List[int], target: int) -> List[List[int]]:
         # looking at example 1, we can notice we need to sort
