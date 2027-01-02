@@ -34,6 +34,57 @@ from typing import List, Optional
 
 class Solution:
 
+    # ── Attempt · 2027-01-01 ──────────────
+    def searchRange_20270101(self, nums: List[int], target: int) -> List[int]:
+        # Time: O(log n) — just two binary searches, O(logn) each
+        # Space: O(1) — extra space is result only
+        # min and max boundary
+        # so we just need determine rules on how to move
+        # min boundary:
+        # if we see the number, we keep it but we assume it can be smaller
+        # so we move left, thus r = m, keeping the current index as solution
+        # if it is bigger than target, we move r = m - 1
+        # otherwise move l = m + 1
+        # max boundary:
+        # if we see the number, we keep it but we assume it can be bigger
+        # so we move right, thus l = m, keeping current index as solution
+        # if it is bigger than the target, we move r = m - 1
+        # otherwise move l = m + 1
+        
+        if len(nums) == 0:
+            return [-1,-1]
+
+        result = []
+        
+        len_nums = len(nums)
+
+        l, r = 0, len_nums - 1
+        while l < r:
+            m = (l + r) // 2
+            if nums[m] == target:
+                r = m
+            elif nums[m] > target:
+                r = m - 1
+            else:
+                l = m + 1
+
+        if nums[l] != target:
+            return [-1,-1]
+        result.append(l)
+
+        l, r = 0, len_nums - 1
+        while l < r:
+            m = (l + r + 1) // 2
+            if nums[m] == target:
+                l = m
+            elif nums[m] > target:
+                r = m - 1
+            else:
+                l = m + 1
+
+        result.append(l)
+        return result
+
     # ── Attempt · 2026-12-21 ──────────────
     def searchRange_20261221(self, nums: List[int], target: int) -> List[int]:
         # find first occurence and last occurence of a number
